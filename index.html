@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>CEPADE | Transformamos territorios, construimos futuro</title>
+<meta property="og:title" content="CEPADE"><meta property="og:description" content="Infraestructura, propiedad horizontal, desarrollo sostenible e innovación para mejorar la calidad de vida."><meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="description" content="CEPADE integra infraestructura, gestión socioambiental, experiencias territoriales e innovación para el desarrollo sostenible de los territorios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--noche:#031a33;--azul:#07305a;--cielo:#1b9be0;--esmeralda:#067a55;--brote:#5fe3ae;--blanco:#fff;--niebla:#e9f2f3;--tinta:#0a2440;--gris:#46607a;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,60px)}h3{font-size:clamp(21px,2vw,27px);line-height:1.18}
+p{margin:0;max-width:62ch;text-wrap:pretty}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}
+.in{max-width:1360px;margin:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:4px;background:var(--brote);color:var(--noche);font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#fff}.btn.sec{background:rgb(255 255 255/.1);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.45);backdrop-filter:blur(8px)}.btn.sec:hover{background:rgb(255 255 255/.22)}
+.btn svg{width:20px;height:20px;flex:none}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--cielo);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s}
+header.on{background:rgb(3 26 51/.9);backdrop-filter:blur(14px)}
+header .in{display:flex;align-items:center;gap:28px;height:76px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 24px/1 "Red Hat Display",sans-serif;margin-right:auto;min-height:44px}
+.marca img{width:44px;height:auto}
+nav{display:flex;align-items:center;gap:clamp(14px,1.5vw,24px)}nav a:not(.btn){text-decoration:none;white-space:nowrap;font-size:15px;font-weight:500;padding:10px 0;background:linear-gradient(var(--brote),var(--brote)) 0 90%/0 2px no-repeat;transition:background-size .25s}
+nav a:not(.btn):hover{background-size:100% 2px}nav .btn{min-height:44px;padding:8px 20px;font-size:15.5px}
+#menu{display:none;width:48px;height:48px;background:none;border:0;padding:12px}#menu svg{width:24px;height:24px}
+@media(max-width:1340px){#menu{display:block}nav{position:fixed;inset:76px 0 0;flex-direction:column;align-items:flex-start;gap:4px;padding:28px var(--pad);background:var(--noche);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;height:calc(100dvh - 76px);overflow:auto}
+nav a:not(.btn){font:600 26px/1.3 "Red Hat Display",sans-serif}nav .btn{margin-top:20px;min-height:52px}
+header.ab{background:var(--noche);backdrop-filter:none}header.ab nav{visibility:visible;opacity:1}}
+.hero{position:relative;isolation:isolate;min-height:min(100svh,980px);background:var(--noche);color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero picture{position:absolute;inset:0 0 0 24%;z-index:-3}.hero picture img{object-position:52% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,var(--noche) 24%,rgb(3 26 51/.82) 40%,rgb(3 26 51/.12) 66%,transparent),linear-gradient(0deg,var(--noche),rgb(3 26 51/.35) 26%,transparent 46%),linear-gradient(180deg,rgb(3 26 51/.75),transparent 20%)}
+canvas.topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .in{width:100%;padding-block:130px clamp(48px,8vh,96px)}
+.hero h1{font-size:clamp(40px,6.5vw,96px);line-height:.98;max-width:11.5ch;letter-spacing:-.035em}
+.hero h1 span{display:block}.hero h1 span+span{margin-top:.12em}
+.hero p{font-size:clamp(17px,1.4vw,20px);max-width:46ch;margin:28px 0 34px;color:#dbe8f2}
+.acc{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:760px){.hero picture{inset:0 0 38%}.hero picture img{object-position:51% 50%}.hero::before{background:linear-gradient(0deg,var(--noche) 40%,rgb(3 26 51/.55) 54%,transparent 72%),linear-gradient(180deg,rgb(3 26 51/.8),transparent 20%)}.hero .in{padding-top:46svh}.hero p{margin:18px 0 24px}.acc .btn{flex:1 1 100%}}
+</style>
+<header id="cab"><div class="in">
+<a class="marca" href="#inicio" aria-label="CEPADE, inicio"><img src="img/simbolo.png" alt="" width="230" height="224">CEPADE</a>
+<nav id="nav" aria-label="Principal"><a href="#porque">Por qué CEPADE</a><a href="#habitat">Infraestructura</a><a href="#ph">Propiedad horizontal</a><a href="#sostenible">Desarrollo sostenible</a><a href="#experiencias">Experiencias</a><a href="#gemelo">Innovación</a><a href="#nosotros">Nosotros</a><a class="btn" href="#contacto">Hablemos</a></nav>
+<button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+<picture><img src="img/hero.webp" alt="Un profesional de CEPADE siembra un árbol con dos niños, entre una vivienda contemporánea, una casa cafetera y las montañas de Antioquia" fetchpriority="high"></picture>
+<canvas class="topo" aria-hidden="true"></canvas>
+<div class="in"><h1><span>Transformamos territorios.</span><span>Construimos futuro.</span></h1>
+<p>Desde el mantenimiento de una unidad residencial hasta el desarrollo de un municipio: infraestructura, ambiente, comunidad e innovación en un solo equipo.</p>
+<div class="acc"><a class="btn" href="#contacto">Presentar un proyecto</a><a class="btn sec" href="#lineas">Conocer lo que hacemos</a></div></div>
+</section>
+
+<style>
+#lineas{background:var(--noche);color:#fff;padding-block:clamp(56px,8vw,110px) 0}
+#lineas .in{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 64px;align-items:end;padding-bottom:clamp(36px,5vw,64px)}#lineas .in p{color:#c6d8e6}
+.pan{display:flex;height:min(74vh,680px)}
+.pan a{position:relative;flex:1;overflow:hidden;text-decoration:none;display:flex;align-items:flex-end;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1);isolation:isolate}
+.pan a:hover,.pan a:focus-visible{flex-grow:1.7}.pan:not(:hover):not(:focus-within) a:first-child{flex-grow:1.35}
+.pan img{position:absolute;inset:0;z-index:-2}.pan a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--c) 4%,color-mix(in srgb,var(--c) 72%,transparent) 34%,transparent 68%)}
+.pan div{padding:clamp(22px,2.6vw,40px);width:100%}.pan h3{font-size:clamp(24px,2vw,32px);line-height:1.05}.pan p{margin-top:12px;max-width:40ch;font-size:16.5px;color:#eaf4f6}
+.pan b{display:inline-block;margin-top:18px;font-weight:600;border-bottom:2px solid var(--brote);padding-bottom:3px}
+.pan a:focus-visible{outline-offset:-6px}
+@media(max-width:820px){#lineas .in{grid-template-columns:1fr}.pan{flex-direction:column;height:auto}.pan a{flex:none!important;height:400px}}
+</style>
+<section id="lineas">
+<div class="in"><h2>Construimos, cuidamos y acompañamos</h2><p>En una unidad residencial, un barrio o una vereda, la obra, el ambiente y la gente se planean juntos.</p></div>
+<div class="pan">
+<a href="#habitat" style="--c:#052a52"><img src="img/arquitectura.webp" alt="" loading="lazy" style="object-position:62% 30%"><div><h3>Hábitat e infraestructura</h3><p>Construcción, remodelación, mantenimiento y arquitectura para espacios funcionales, seguros y sostenibles.</p><b>Ver servicios</b></div></a>
+<a href="#ph" style="--c:#0b3f63"><img src="img/propiedad.webp" alt="" loading="lazy" style="object-position:50% 20%"><div><h3>Propiedad horizontal</h3><p>Gestión y mantenimiento integral de unidades residenciales, edificios y copropiedades.</p><b>Ver la unidad residencial</b></div></a>
+<a href="#sostenible" style="--c:#05503a"><img src="img/gestion.webp" alt="" loading="lazy" style="object-position:58% 50%"><div><h3>Desarrollo sostenible</h3><p>Educación ambiental, proyectos socioambientales, participación comunitaria y cooperación.</p><b>Recorrer las líneas de acción</b></div></a>
+<a href="#experiencias" style="--c:#0a4a5c"><img src="img/cafe.webp" alt="" loading="lazy"><div><h3>Experiencias territoriales</h3><p>Recorridos urbanos, rurales y cafeteros desde una mirada antropológica.</p><b>Conocer la propuesta</b></div></a>
+</div>
+</section>
+
+<style>
+#porque{padding-block:clamp(64px,9vw,130px)}
+.comp{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.comp th,.comp td{text-align:left;vertical-align:top;padding:clamp(16px,1.7vw,26px) clamp(16px,2vw,34px);border-top:1px solid #cfdce3}
+.comp col.c1{width:17%}.comp col.c2{width:29%}.comp thead th{border:0;font:600 clamp(19px,1.7vw,25px)/1.2 "Red Hat Display",sans-serif}
+.comp tbody th{font-weight:600;padding-left:0}.comp td:nth-child(2){color:var(--gris)}
+.comp thead th:last-child,.comp td:last-child{background:var(--azul);color:#fff}.comp td:last-child{border-color:rgb(255 255 255/.2);font-size:clamp(17px,1.4vw,20px);line-height:1.45;font-weight:500}.comp thead th:last-child{border-radius:6px 6px 0 0;padding-top:34px}.comp tr:last-child td:last-child{border-radius:0 0 6px 6px;padding-bottom:38px}
+.ej{margin:0 0 6px;font-weight:600;color:var(--esmeralda)}
+.base{background:var(--esmeralda);color:#fff}.base .in{padding-block:clamp(48px,6vw,88px);display:grid;grid-template-columns:1.1fr 2fr;gap:32px clamp(32px,6vw,96px);align-items:start}.base h2{font-size:clamp(30px,3.4vw,48px)}
+.base dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3vw,44px) clamp(24px,4vw,64px)}.base dt{font:600 clamp(24px,2.3vw,34px)/1.1 "Red Hat Display",sans-serif;letter-spacing:-.02em}.base dd{margin:10px 0 0;color:#dcf4ea}
+@media(max-width:820px){.comp,.comp tbody,.comp tr,.comp td,.comp tbody th{display:block}.comp thead,.comp colgroup{display:none}.comp tr{margin-bottom:26px}.comp tbody th{border:0;padding:0 0 10px;font:600 23px/1.2 "Red Hat Display",sans-serif}.comp td::before{content:attr(data-t);display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}.comp td:nth-child(2){background:var(--niebla);border:0;border-radius:6px 6px 0 0}.comp td:last-child,.comp tr:last-child td:last-child{border:0;border-radius:0 0 6px 6px;padding-bottom:20px}.comp td:last-child::before{color:var(--brote)}.base .in,.base dl{grid-template-columns:1fr}}
+</style>
+<section id="porque"><div class="in"><div class="cab2"><h2>Resolvemos la causa, no solo el daño</h2><p>Muchos pueden impermeabilizar una terraza. La diferencia está en entender por qué se filtra, a quién afecta y cómo evitar que vuelva a pasar.</p></div>
+<p class="ej">Un ejemplo: la impermeabilización de una cubierta</p>
+<table class="comp"><colgroup><col class="c1"><col class="c2"><col></colgroup><thead><tr><td style="border:0"></td><th scope="col">Un servicio puntual</th><th scope="col">Con CEPADE</th></tr></thead><tbody>
+<tr><th scope="row">Diagnóstico</th><td data-t="Servicio puntual">Se revisa donde aparece la mancha.</td><td data-t="Con CEPADE">Buscamos la causa en toda la cubierta, con inspección técnica y apoyo de drones cuando hace falta.</td></tr>
+<tr><th scope="row">Equipo</th><td data-t="Servicio puntual">Una cuadrilla.</td><td data-t="Con CEPADE">Arquitectura, obra y trabajo social en un mismo proyecto, con un responsable técnico.</td></tr>
+<tr><th scope="row">Solución</th><td data-t="Servicio puntual">Se aplica un producto.</td><td data-t="Con CEPADE">Elegimos el sistema según el uso, el clima y la vida útil. También evaluamos si el agua lluvia se puede aprovechar.</td></tr>
+<tr><th scope="row">Personas</th><td data-t="Servicio puntual">Se avisa que habrá obra.</td><td data-t="Con CEPADE">Acordamos horarios, accesos y cuidados con quienes viven o trabajan allí.</td></tr>
+<tr><th scope="row">Cierre</th><td data-t="Servicio puntual">Se entrega y se termina.</td><td data-t="Con CEPADE">Dejamos el registro del antes y el después, y un plan de mantenimiento para prevenir nuevos daños.</td></tr>
+</tbody></table></div></section>
+<section class="base" aria-label="Respaldo de CEPADE"><div class="in"><h2>Una corporación que responde por el proyecto completo</h2><dl>
+<div><dt>Trayectoria desde 2011</dt><dd>Una entidad sin ánimo de lucro de Medellín, dedicada a proyectos de desarrollo.</dd></div>
+<div><dt>Dirección con tres miradas</dt><dd>Arquitectura, antropología y trabajo social deciden juntas en cada proyecto.</dd></div>
+<div><dt>De la idea a la obra</dt><dd>Formulamos, gestionamos, construimos y acompañamos a la comunidad.</dd></div>
+<div><dt>Innovación aplicada</dt><dd>Drones, modelos 3D e inteligencia artificial al servicio de decisiones más seguras.</dd></div>
+</dl></div></section>
+
+<style>
+#habitat{background:var(--niebla);padding-top:0}
+.franja{position:relative;height:clamp(420px,58vw,740px);color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.franja img{position:absolute;inset:0;z-index:-2;object-position:70% 20%}.franja::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,rgb(3 26 51/.92) 8%,rgb(3 26 51/.55) 42%,transparent 66%)}
+.franja .in{width:100%;padding-block:clamp(36px,5vw,72px)}.franja h2{max-width:13ch}.franja p{margin-top:18px;max-width:48ch;color:#e2edf5}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding-block:clamp(48px,7vw,96px)}
+.serv article>div{aspect-ratio:4/3;overflow:hidden;border-radius:6px;margin-bottom:20px}.serv p{margin-top:10px;color:var(--gris)}
+.ph{background:var(--azul);color:#fff}.ph .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,88px);padding-block:clamp(56px,8vw,112px);align-items:start}
+.ph .foto{position:sticky;top:104px;aspect-ratio:1/.92;border-radius:6px;overflow:hidden}.ph .foto img{position:absolute;inset:0;opacity:0;transition:opacity .45s}.ph .foto img.v{opacity:1}
+.ph h2{font-size:clamp(30px,3.6vw,48px)}.ph .in>div>p{margin:18px 0 26px;color:#cfe0ec}
+details{border-top:1px solid rgb(255 255 255/.22)}details:last-of-type{border-bottom:1px solid rgb(255 255 255/.22)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:66px;font:600 clamp(19px,1.7vw,23px)/1.2 "Red Hat Display",sans-serif}summary::-webkit-details-marker{display:none}
+summary svg{width:26px;height:26px;color:var(--brote);flex:none}summary::after{content:"";width:12px;height:12px;margin-left:auto;margin-right:4px;border:solid;border-width:0 2px 2px 0;rotate:45deg;translate:0 -3px;transition:rotate .25s}details[open] summary::after{rotate:225deg;translate:0 3px}
+details p{padding:0 0 22px 42px;color:#cfe0ec;font-size:16.5px}.ph .btn{margin-top:30px}
+@media(max-width:820px){.serv,.ph .in{grid-template-columns:1fr}.ph .foto{position:relative;top:0;aspect-ratio:4/3}details p{padding-left:0}.franja{height:600px;background:var(--noche)}.franja img{inset:0 0 auto;height:380px;object-position:66% 20%}.franja::before{background:linear-gradient(0deg,var(--noche) 37%,rgb(3 26 51/.82) 56%,transparent 76%)}}
+</style>
+<section id="habitat">
+<div class="franja"><img src="img/equipocampo.webp" alt="Tres profesionales de CEPADE revisan la fachada de una unidad residencial" loading="lazy"><div class="in"><h2>Construimos espacios, transformamos entornos</h2><p>Obras nuevas, remodelaciones y mantenimiento para comunidades, empresas, copropiedades y propietarios particulares.</p></div></div>
+<div class="in serv">
+<article><div><img src="img/construccion.webp" alt="Dos profesionales revisan planos en una obra" loading="lazy"></div><h3>Construcción y remodelación</h3><p>Desarrollamos y renovamos espacios residenciales, comerciales e institucionales con criterios de calidad, seguridad y eficiencia.</p></article>
+<article><div><img src="img/mantenimiento.webp" alt="Técnico instala una luminaria exterior" loading="lazy"></div><h3>Mantenimiento de infraestructura</h3><p>Mantenimiento preventivo y correctivo de edificaciones, fachadas, cubiertas y zonas comunes.</p></article>
+<article><div><img src="img/arquitectura.webp" alt="Equipo frente a un edificio con paneles solares" loading="lazy"></div><h3>Arquitectura sostenible</h3><p>Diseñamos espacios que integran eficiencia energética, recursos naturales y soluciones responsables con el ambiente.</p></article>
+</div>
+</section>
+
+<style>
+#ph{padding-block:clamp(64px,9vw,130px)}
+.uni{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);border-radius:6px;overflow:hidden;background:var(--azul);color:#fff}
+.pl{position:relative;aspect-ratio:3/2;align-self:stretch;overflow:hidden;background:#8fd0d8}.pl svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pl g[data-z]{transition:opacity .35s}.pl.act g[data-z]{opacity:.3}.pl.act g[data-z].v{opacity:1}
+.pl button{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0;border-radius:50%}.pl button::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--esmeralda),0 0 0 6px #fff;transition:inset .2s}.pl button:hover::before{inset:7px}.pl button[aria-pressed=true]::before{background:var(--esmeralda);box-shadow:0 0 0 5px #fff,0 0 0 8px var(--esmeralda)}
+.uf{padding:clamp(22px,2.6vw,42px);display:flex;flex-direction:column;gap:18px;justify-content:center}.uf h3{font-size:clamp(25px,2.3vw,34px)}.uf p{color:#dce9f2}.uf b{display:block;color:var(--brote);font-weight:600;margin-bottom:3px}
+.uz{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.uz button{min-height:44px;padding:8px 16px;border:1px solid #b9cbd6;border-radius:4px;background:#fff;font-size:15.5px;font-weight:500}.uz button:hover{background:var(--niebla)}.uz button[aria-pressed=true]{background:var(--esmeralda);border-color:var(--esmeralda);color:#fff}
+.ruta{list-style:none;margin:clamp(44px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);counter-reset:r}.ruta li{counter-increment:r;border-top:3px solid var(--esmeralda);padding-top:18px}.ruta h3::before{content:counter(r) ". "}.ruta p{margin-top:8px;color:var(--gris)}
+.phc{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:clamp(32px,4vw,52px)}.phc .btn{background:var(--esmeralda);color:#fff}.phc .btn:hover{background:var(--azul)}.phc p{color:var(--gris)}
+@media(max-width:900px){.uni{grid-template-columns:1fr}.uf{justify-content:flex-start}.ruta{grid-template-columns:1fr 1fr}.pl button::before{inset:14px;box-shadow:0 0 0 3px var(--esmeralda),0 0 0 4.5px #fff}.uz{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad)}.uz button{flex:none}}@media(max-width:520px){.ruta{grid-template-columns:1fr}}
+</style>
+<section id="ph"><div class="in"><div class="cab2"><h2>Cuidamos su unidad residencial como un todo</h2><p>Gestión y mantenimiento para unidades residenciales, edificios y copropiedades. Un solo responsable para la administración, el consejo y los residentes.</p></div>
+<div class="uni"><div class="pl" id="pl"><svg viewBox="0 0 900 600" role="img" aria-label="Corte de una unidad residencial con dos torres, salón social, zonas verdes y parqueadero subterráneo"><defs><linearGradient id="ci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a7a"/><stop offset="1" stop-color="#8fd0d8"/></linearGradient></defs>
+<rect width="900" height="600" fill="url(#ci)"/><path d="M0 360l130-110 90 60 140-140 120 120 110-80 150 110 160-90v250H0z" fill="#2f7f86" opacity=".55"/><path d="M0 420l170-80 160 50 200-90 180 80 190-60v160H0z" fill="#236d63" opacity=".7"/>
+<g data-z="6"><rect y="466" width="900" height="14" fill="#3f9d5f"/><path d="M46 468v-21" stroke="#6b4c33" stroke-width="4"/><circle cx="46" cy="434" r="20" fill="#2f8f5b"/><circle cx="56" cy="442" r="14" fill="#48ab70"/><path d="M94 468v-15" stroke="#6b4c33" stroke-width="4"/><circle cx="94" cy="442" r="14" fill="#2f8f5b"/><circle cx="102" cy="448" r="10" fill="#48ab70"/><path d="M610 468v-18" stroke="#6b4c33" stroke-width="4"/><circle cx="610" cy="438" r="17" fill="#2f8f5b"/><circle cx="619" cy="445" r="12" fill="#48ab70"/><path d="M828 468v-22" stroke="#6b4c33" stroke-width="4"/><circle cx="828" cy="432" r="20" fill="#2f8f5b"/><circle cx="839" cy="440" r="14" fill="#48ab70"/><path d="M872 468v-16" stroke="#6b4c33" stroke-width="4"/><circle cx="872" cy="441" r="15" fill="#2f8f5b"/><circle cx="880" cy="447" r="11" fill="#48ab70"/><path d="M345 466q22-16 44 0zM574 466q14-12 28 0z" fill="#57b87a"/></g>
+<g data-z="5"><rect y="480" width="900" height="90" fill="#17334a"/><rect y="566" width="900" height="34" fill="#4d3b30"/><rect y="560" width="900" height="8" fill="#8b9aa5"/><path d="M110 480v80M250 480v80M390 480v80M530 480v80M670 480v80M810 480v80" stroke="#5a7488" stroke-width="12"/><path d="M130 490h100M270 490h100M410 490h100M550 490h100M690 490h100" stroke="#ffe9b0" stroke-width="4"/><path d="M150 556v-12l8-3 7-10h24l9 10 10 3v12z" fill="#e8eef2"/><circle cx="163" cy="557" r="6" fill="#0b1d2e"/><circle cx="195" cy="557" r="6" fill="#0b1d2e"/><path d="M290 556v-12l8-3 7-10h24l9 10 10 3v12z" fill="#d9604c"/><circle cx="303" cy="557" r="6" fill="#0b1d2e"/><circle cx="335" cy="557" r="6" fill="#0b1d2e"/><path d="M432 556v-12l8-3 7-10h24l9 10 10 3v12z" fill="#5fe3ae"/><circle cx="445" cy="557" r="6" fill="#0b1d2e"/><circle cx="477" cy="557" r="6" fill="#0b1d2e"/><path d="M712 556v-12l8-3 7-10h24l9 10 10 3v12z" fill="#f0b84a"/><circle cx="725" cy="557" r="6" fill="#0b1d2e"/><circle cx="757" cy="557" r="6" fill="#0b1d2e"/></g>
+<g data-z="1"><rect x="120" y="106" width="200" height="360" fill="#eef3f5"/><rect x="120" y="139" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="114" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M124 134h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="114" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M164 134h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="114" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M204 134h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="114" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M244 134h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="114" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M284 134h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="175" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="150" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M124 170h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="150" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M164 170h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="150" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M204 170h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="150" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M244 170h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="150" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M284 170h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="211" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="186" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M124 206h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="186" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M164 206h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="186" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M204 206h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="186" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M244 206h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="186" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M284 206h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="247" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="222" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M124 242h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="222" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M164 242h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="222" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M204 242h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="222" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M244 242h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="222" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M284 242h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="283" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="258" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M124 278h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="258" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M164 278h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="258" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M204 278h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="258" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M244 278h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="258" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M284 278h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="319" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="294" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M124 314h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="294" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M164 314h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="294" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M204 314h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="294" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M244 314h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="294" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M284 314h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="355" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="330" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M124 350h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="330" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M164 350h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="330" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M204 350h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="330" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M244 350h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="330" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M284 350h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="391" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="366" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M124 386h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="366" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M164 386h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="366" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M204 386h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="366" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M244 386h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="366" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M284 386h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="427" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="402" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M124 422h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="402" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M164 422h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="402" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M204 422h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="402" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M244 422h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="402" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M284 422h32" stroke="#3d6076" stroke-width="2"/><rect x="120" y="463" width="200" height="3" fill="#b9c9d3"/><rect x="127" y="438" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M124 458h32" stroke="#3d6076" stroke-width="2"/><rect x="167" y="438" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M164 458h32" stroke="#3d6076" stroke-width="2"/><rect x="207" y="438" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M204 458h32" stroke="#3d6076" stroke-width="2"/><rect x="247" y="438" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M244 458h32" stroke="#3d6076" stroke-width="2"/><rect x="287" y="438" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M284 458h32" stroke="#3d6076" stroke-width="2"/></g><g data-z="1"><rect x="400" y="178" width="160" height="288" fill="#e2eaee"/><rect x="400" y="211" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="186" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M404 206h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="186" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M444 206h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="186" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M484 206h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="186" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M524 206h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="247" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="222" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M404 242h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="222" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M444 242h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="222" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M484 242h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="222" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M524 242h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="283" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="258" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M404 278h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="258" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M444 278h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="258" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M484 278h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="258" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M524 278h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="319" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="294" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M404 314h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="294" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M444 314h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="294" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M484 314h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="294" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M524 314h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="355" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="330" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M404 350h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="330" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M444 350h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="330" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M484 350h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="330" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M524 350h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="391" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="366" width="26" height="20" rx="1" fill="#7fb4d6"/><path d="M404 386h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="366" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M444 386h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="366" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M484 386h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="366" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M524 386h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="427" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="402" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M404 422h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="402" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M444 422h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="402" width="26" height="20" rx="1" fill="#ffe2a0"/><path d="M484 422h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="402" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M524 422h32" stroke="#3d6076" stroke-width="2"/><rect x="400" y="463" width="160" height="3" fill="#b9c9d3"/><rect x="407" y="438" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M404 458h32" stroke="#3d6076" stroke-width="2"/><rect x="447" y="438" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M444 458h32" stroke="#3d6076" stroke-width="2"/><rect x="487" y="438" width="26" height="20" rx="1" fill="#8fc0dd"/><path d="M484 458h32" stroke="#3d6076" stroke-width="2"/><rect x="527" y="438" width="26" height="20" rx="1" fill="#5f98bf"/><path d="M524 458h32" stroke="#3d6076" stroke-width="2"/></g>
+<g data-z="0"><rect x="112" y="94" width="216" height="13" rx="2" fill="#3b566a"/><rect x="392" y="166" width="176" height="13" rx="2" fill="#3b566a"/><rect x="142" y="60" width="46" height="34" rx="4" fill="#2f86c9"/><path d="M142 72h46" stroke="#bfe0f5" stroke-width="2"/><path d="M214 92l26-24h64l-20 24z" fill="#17407c" stroke="#9cc4e6" stroke-width="2"/><path d="M246 68l-20 24M268 68l-20 24" stroke="#9cc4e6" stroke-width="1.500"/><rect x="430" y="140" width="40" height="26" fill="#55707f"/></g>
+<g data-z="2"><path d="M300 107v360M300 143h-26M300 215h-26M300 287h-26M300 359h-26M300 431h-26M300 467v30h-40" fill="none" stroke="#ffc53d" stroke-width="5"/><rect x="288" y="442" width="24" height="24" rx="3" fill="#ffc53d"/><path d="M302 445l-7 10h5l-1 8 7-10h-5z" fill="#4b3500"/></g>
+<g data-z="3"><path d="M416 179v287M416 214h24M416 286h24M416 358h24M416 430h24M416 466v40h84" fill="none" stroke="#1f9df0" stroke-width="6"/><rect x="498" y="492" width="26" height="30" rx="4" fill="#1f9df0"/></g>
+<g data-z="4"><path d="M640 404h160l-16-26H656z" fill="#0f6b57"/><rect x="648" y="404" width="144" height="62" fill="#f4efe2"/><path d="M660 414h34v40h-34zM702 414h34v52h-34zM744 414h36v40h-36z" fill="#86bfdc"/><path d="M596 466v-6h44v6" fill="#cfd9de"/></g>
+<g data-z="1"><path d="M170 107v130M236 107v130" stroke="#0a2440" stroke-width="2"/><rect x="160" y="236" width="86" height="9" fill="#e2673c"/><path d="M162 236v-15h82v15" fill="none" stroke="#e2673c" stroke-width="3"/><circle cx="188" cy="206" r="7" fill="#ffd447"/><path d="M182 236v-20q6-6 12 0v20z" fill="#0f3f73"/><circle cx="220" cy="206" r="7" fill="#ffd447"/><path d="M214 236v-20q6-6 12 0v20z" fill="#0f3f73"/></g></svg></div><div class="uf" aria-live="polite"><h3 id="ut"></h3><p><b>Qué revisamos</b><span id="ur"></span></p><p><b>Qué hacemos</b><span id="uh"></span></p></div></div>
+<div class="uz" id="uz" role="group" aria-label="Zonas de la unidad residencial"></div>
+<ol class="ruta"><li><h3>Visita y diagnóstico</h3><p>Recorremos la unidad con la administración y registramos cada hallazgo con foto y prioridad.</p></li><li><h3>Plan y presupuesto</h3><p>Por fases y en lenguaje claro, listo para presentar al consejo y a la asamblea.</p></li><li><h3>Ejecución coordinada</h3><p>Horarios, accesos y avisos acordados, para afectar lo menos posible a los residentes.</p></li><li><h3>Entrega y seguimiento</h3><p>Informe final y calendario de mantenimiento preventivo.</p></li></ol>
+<div class="phc"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/573237651696?text=Hola%2C%20CEPADE.%20Quiero%20solicitar%20una%20visita%20t%C3%A9cnica%20para%20una%20unidad%20residencial.">Solicitar visita técnica</a><p>Para administradores, consejos de administración y propietarios.</p></div>
+</div></section>
+
+<section id="oficios" aria-label="Oficios especializados"><div class="ph"><div class="in"><div class="foto" id="foto"></div>
+<div><h2>Cada oficio en manos de especialistas</h2><p>Desde un arreglo en un apartamento hasta la renovación de un edificio completo.</p><div id="ofi"></div>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/573237651696?text=Hola%2C%20CEPADE.%20Quiero%20solicitar%20una%20visita%20t%C3%A9cnica.">Solicitar visita técnica</a></div></div></div>
+</section>
+
+<style>
+#sostenible{padding-block:clamp(64px,9vw,130px)}
+.cab2{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 64px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}.cab2 p{color:var(--gris)}
+.casa{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr);background:var(--azul);color:#fff;border-radius:6px;overflow:hidden}
+.esc{position:relative;aspect-ratio:1500/800;overflow:hidden;background:var(--noche)}
+.zoom{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-origin:0 0}
+.zoom button{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0;border-radius:50%}
+.zoom button::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--brote);box-shadow:0 0 0 5px rgb(3 26 51/.55),0 0 0 7px rgb(255 255 255/.85);transition:inset .2s}
+.zoom button:hover::before{inset:6px}.zoom button[aria-pressed=true]::before{background:#fff;box-shadow:0 0 0 6px var(--esmeralda),0 0 0 9px #fff}
+.esc small{position:absolute;right:14px;bottom:10px;font-size:13px;background:rgb(3 26 51/.7);padding:3px 10px;border-radius:3px}
+.ficha{padding:clamp(22px,2.4vw,38px);display:flex;flex-direction:column;min-height:300px}
+.ficha .f{width:100%;aspect-ratio:16/8.4;height:auto;border-radius:4px;margin-bottom:22px}
+.ficha p{margin-top:12px;color:#d6e6f0;font-size:16.5px}.nv{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.nv button{flex:1 0 auto;white-space:nowrap;min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid rgb(255 255 255/.4);background:none;font-size:15.5px;font-weight:500}.nv button:hover{background:rgb(255 255 255/.12)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:20px}
+.tabs button{min-height:44px;padding:8px 18px;border:1px solid rgb(255 255 255/.35);background:none;border-radius:4px;font-size:15.5px;font-weight:500;transition:background .2s}
+.tabs button:hover{background:rgb(255 255 255/.12)}.tabs button[aria-pressed=true]{background:var(--esmeralda);border-color:var(--esmeralda);color:#fff}
+@media(max-width:900px){.cab2,.casa{grid-template-columns:1fr}.zoom button::before{inset:14px;box-shadow:0 0 0 3px rgb(3 26 51/.5),0 0 0 5px #fff}.ficha .f{display:none}.tabs{flex-wrap:nowrap;overflow-x:auto;padding:16px 20px 4px}.tabs button{flex:none}}
+</style>
+<section id="sostenible"><div class="in">
+<div class="cab2"><h2>Una casa donde caben nueve formas de cuidar el territorio</h2><p>Toca los puntos de la imagen. Cada uno abre una línea de acción de CEPADE en desarrollo sostenible.</p></div>
+<div class="casa"><div class="izq"><div class="esc"><div class="zoom" id="zoom"><img src="img/habitatvivo.webp" alt="Vivienda rural en guadua con paneles solares, tanque de agua lluvia, huerta y una familia sembrando con una profesional de CEPADE"></div><small>Escena ilustrativa</small></div>
+<div class="tabs" id="tabs" role="group" aria-label="Líneas de acción"></div></div>
+<div class="ficha" aria-live="polite"><img class="f" id="ff" src="img/energias.webp" alt=""><h3 id="ft">Energías renovables</h3><p id="fp">Impulsamos el acceso a energías limpias, la eficiencia energética y las tecnologías renovables, para dar autonomía energética a las comunidades y reducir el impacto ambiental.</p>
+<div class="nv"><button id="ant">Anterior</button><button id="sig">Siguiente</button><button id="todo">Ver toda la casa</button></div></div></div>
+</div></section>
+
+<style>
+#experiencias{background:#0a5a4a;color:#fff;overflow:hidden}
+#experiencias .g{display:grid;grid-template-columns:1fr 1fr;min-height:min(86vh,760px)}
+#experiencias .t{padding:clamp(56px,8vw,120px) clamp(20px,4vw,64px) clamp(56px,8vw,120px) max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)));align-self:center}
+#experiencias p{margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:#d9f2ea}#experiencias .btn{margin-top:32px}
+#experiencias .i{position:relative}#experiencias .i img{position:absolute;inset:0;clip-path:polygon(46% 0,100% 0,100% 100%,0 100%,0 92%)}
+@media(max-width:820px){#experiencias .g{grid-template-columns:1fr}#experiencias .i{height:440px}#experiencias .t{padding-bottom:28px}}
+</style>
+<section id="experiencias"><div class="g"><div class="t"><h2>Conocemos, comprendemos y conectamos territorios</h2><p>Experiencias urbanas, rurales y cafeteras desde una mirada antropológica, que conectan culturas, memorias, comunidades y paisajes.</p><a class="btn" href="#contacto" data-tema="Experiencias territoriales">Consultar una experiencia</a></div><div class="i"><img src="img/corredor.webp" alt="Casa cafetera tradicional con corredor rojo, flores y ramas de café maduro" loading="lazy"></div></div></section>
+
+<style>
+#gemelo{position:relative;height:460vh;background:radial-gradient(120% 90% at 66% 46%,#0b4166,var(--noche) 72%);color:#fff}
+.fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fijo::before{z-index:1}.etiquetas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pasos,.riel,.etiquetas,.fijo>small{z-index:2}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity .8s}.listo #lienzo{opacity:1}.sin3d .fijo{background:var(--noche) url(img/v_antes.webp) 60% 0/cover no-repeat}.sin3d[data-e="0"] .fijo{background-image:url(img/v_nube.webp)}.sin3d[data-e="2"] .fijo{background-image:url(img/v_ia.webp)}.sin3d[data-e="3"] .fijo{background-image:url(img/v_datos.webp)}.sin3d[data-e="4"] .fijo{background-image:url(img/v_despues.webp)}.sin3d #comparar{display:none}
+.dron{position:absolute;left:0;top:0;width:clamp(130px,14vw,230px);height:auto;margin:-60px 0 0 -115px;opacity:0;transition:opacity .6s;filter:drop-shadow(0 18px 20px rgb(0 0 0/.4));pointer-events:none;z-index:1}.dron.v{opacity:1}
+.fijo::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(3 26 51/.95) 8%,rgb(3 26 51/.78) 27%,rgb(3 26 51/.2) 43%,transparent 54%),linear-gradient(0deg,rgb(3 26 51/.92),transparent 24%),linear-gradient(180deg,rgb(3 26 51/.6),transparent 16%)}
+.pasos{position:absolute;inset:0;pointer-events:none;max-width:1360px;margin:auto;padding-inline:var(--pad)}
+.paso{position:absolute;left:var(--pad);top:50%;width:min(400px,34vw);opacity:0;visibility:hidden;translate:0 calc(-50% + 18px);transition:opacity .35s,translate .5s,visibility .35s}.paso.v{opacity:1;visibility:visible;translate:0 -50%}
+.paso h2{font-size:clamp(32px,3.3vw,50px)}.paso p{margin-top:18px;color:#d3e4ef}.paso .btn{margin-top:24px;pointer-events:auto}.paso ul{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.paso li{font-size:14.5px;padding:5px 12px;border:1px solid rgb(95 227 174/.5);border-radius:3px;background:rgb(3 26 51/.5)}
+.riel{position:absolute;left:0;right:0;bottom:22px;margin:auto;max-width:1360px;padding-inline:var(--pad);display:flex;gap:10px}
+.riel button{flex:1;text-align:left;background:none;border:0;border-top:2px solid rgb(255 255 255/.28);padding:12px 0 6px;min-height:46px;font-size:15px;font-weight:500;color:#b9cedd;transition:color .2s,border-color .3s}.riel button:hover{color:#fff}.riel button[aria-current=step]{color:#fff;border-color:var(--brote)}
+.etiquetas span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:500;padding:5px 11px;border-radius:3px;background:#fff;color:var(--noche);opacity:0;transition:opacity .35s;pointer-events:none}.etiquetas span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:16px;background:#fff}.etiquetas span.v{opacity:1}
+.fijo>small{position:absolute;right:var(--pad);bottom:86px;font-size:13px;color:#b9cedd}
+@media(max-width:900px){#gemelo{height:420vh}.paso{top:auto;bottom:86px;right:var(--pad);width:auto;translate:0 14px}.paso.v{translate:0 0}.paso h2{font-size:30px}.paso p{margin-top:10px;font-size:16px;line-height:1.5}.paso ul{margin-top:14px;gap:6px}.paso li{font-size:13.5px;padding:3px 9px}.riel{gap:6px;bottom:14px}.riel button{font-size:0;min-height:44px}.fijo::before{background:linear-gradient(180deg,rgb(3 26 51/.7),transparent 18%)}#lienzo{bottom:auto;height:60%}.fijo{background:var(--noche)}.fijo::after{content:"";position:absolute;inset:auto 0 0;height:54%;background:linear-gradient(0deg,var(--noche) 72%,transparent);z-index:1;pointer-events:none}.paso .btn{margin-top:14px;min-height:46px}.etiquetas span{font-size:13px;padding:3px 8px}.fijo>small{display:none}}
+</style>
+<section id="gemelo" aria-label="Del vuelo a la intervención">
+<div class="fijo"><canvas id="lienzo" role="img" aria-label="Vista aérea de un valle con río, barrio, unidad residencial y bosque, que cambia en cada etapa"></canvas><img class="dron" src="img/dron.webp" alt=""><div class="etiquetas" aria-hidden="true"></div><small>Escena ilustrativa</small>
+<div class="pasos">
+<article class="paso"><h2>Innovamos para conocer cada lugar</h2><p>Antes de intervenir, un dron recorre el lugar: una vereda, un barrio o las fachadas y cubiertas de una unidad residencial.</p><ul><li>Fotogrametría</li><li>LiDAR</li><li>Termografía</li></ul></article>
+<article class="paso"><h2>Nace su gemelo digital</h2><p>Los datos se vuelven un modelo 3D a escala. La comunidad, los técnicos y las entidades ven el mismo lugar y hablan de lo mismo.</p><ul><li>Modelos 3D hiperrealistas</li><li>Ortofotos</li><li>Recorridos virtuales</li></ul></article>
+<article class="paso"><h2>La IA reconoce lo que hay</h2><p>Identifica viviendas, cubiertas, vías, agua y vegetación, y ubica cada hallazgo en el mapa. El equipo técnico lo valida.</p><ul><li>Inventarios</li><li>Detección de daños</li><li>Coberturas</li></ul></article>
+<article class="paso"><h2>La comunidad y los datos definen dónde actuar</h2><p>Los mapas de relieve, agua y riesgo se conversan con la gente. Así se decide qué intervenir primero y por qué.</p><ul><li>Inteligencia geoespacial</li><li>Zonas de riesgo</li><li>Mapas participativos</li></ul></article>
+<article class="paso"><h2>Y entonces intervenimos</h2><p>Obra, restauración, energía y trabajo con la gente. Volvemos a volar para medir el avance y comprobar qué cambió.</p><ul><li>Infraestructura</li><li>Reforestación</li><li>Formación comunitaria</li><li>Seguimiento</li></ul><button class="btn" id="comparar">Ver antes</button></article>
+</div>
+<div class="riel" role="group" aria-label="Etapas"><button>Vuelo</button><button>Gemelo digital</button><button>Inteligencia artificial</button><button>Decisión</button><button>Intervención</button></div></div>
+</section>
+
+<style>
+#nosotros{padding-block:clamp(64px,9vw,130px)}
+.mv{display:grid;grid-template-columns:1.55fr 1fr;gap:32px clamp(32px,6vw,104px);align-items:end}
+.mv h3{color:var(--esmeralda);margin-bottom:14px}.mv .m p{font:500 clamp(23px,2.6vw,37px)/1.24 "Red Hat Display",sans-serif;letter-spacing:-.015em;max-width:none}.mv .v p{color:var(--gris)}
+.eqp{margin-top:clamp(64px,8vw,120px)}.eqp h2{max-width:17ch}.eqp>p{margin:20px 0 26px;color:var(--gris)}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:22px;border-radius:6px;overflow:hidden;background:#3a5f80}.gr div{background:var(--azul);color:#fff;padding:clamp(20px,2.2vw,34px)}.gr ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.gr li{padding:7px 13px;border-radius:3px;font-size:15.5px;background:rgb(255 255 255/.07);color:#9fb7c9;transition:background .3s,color .3s}.gr li.v{background:var(--brote);color:var(--noche);font-weight:500}
+@media(max-width:820px){.mv,.gr{grid-template-columns:1fr}}
+</style>
+<section id="nosotros"><div class="in">
+<div class="mv"><div class="m"><h2 style="margin-bottom:clamp(24px,3.4vw,44px)">Quiénes somos</h2><h3>Misión</h3><p>Promover el desarrollo sostenible de los territorios mediante soluciones integrales de infraestructura, gestión socioambiental y experiencias territoriales, articulando conocimientos, comunidades y alianzas estratégicas para mejorar la calidad de vida de las personas.</p></div>
+<div class="v"><h3>Visión</h3><p>Consolidarnos como una corporación referente nacional e internacional en desarrollo sostenible, reconocida por su capacidad de integrar soluciones técnicas, sociales, ambientales y culturales que generen transformaciones positivas y duraderas en los territorios.</p></div></div>
+<div class="eqp"><h2>Un equipo multidisciplinario para cada reto</h2><p>Cada proyecto reúne los perfiles que necesita, bajo una sola dirección. Elige un tipo de proyecto y mira quiénes intervienen.</p>
+<div class="uz" id="te" role="group" aria-label="Tipo de proyecto"></div>
+<div class="gr" id="gr" aria-live="polite"><div><h3>Dirección y gestión</h3><ul><li>Dirección de proyectos</li><li>Formulación y cooperación</li><li>Presupuesto y finanzas</li><li>Gestión jurídica y contratación</li></ul></div><div><h3>Construcción e infraestructura</h3><ul><li>Arquitectura</li><li>Ingeniería civil y estructural</li><li>Redes eléctricas</li><li>Redes hidrosanitarias</li><li>Residencia de obra</li><li>Seguridad y trabajo en alturas</li><li>Oficiales por especialidad</li></ul></div><div><h3>Propiedad horizontal</h3><ul><li>Gestión de copropiedades</li><li>Patología de edificaciones</li><li>Mantenimiento preventivo</li><li>Atención a residentes</li></ul></div><div><h3>Social y cultural</h3><ul><li>Trabajo social</li><li>Antropología</li><li>Pedagogía y formación</li><li>Comunicación comunitaria</li></ul></div><div><h3>Ambiente</h3><ul><li>Ingeniería ambiental</li><li>Restauración ecológica</li><li>Agroecología</li><li>Energías renovables</li></ul></div><div><h3>Innovación</h3><ul><li>Pilotos de drones</li><li>Geomática y mapas</li><li>Modelado 3D</li><li>Análisis de datos e IA</li></ul></div></div></div>
+</div></section>
+
+<style>
+#contacto{position:relative;isolation:isolate;background:linear-gradient(150deg,var(--noche) 30%,#064a4a);color:#fff;padding-block:clamp(64px,9vw,130px)}
+#contacto .g{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(36px,6vw,104px)}#contacto .g>div>p{margin-top:20px;color:#cfe0ec}
+.dir{display:grid;gap:26px;margin-top:40px}.dir div{border-top:1px solid rgb(255 255 255/.25);padding-top:18px}.dir a{display:block;width:fit-content;font-weight:500;padding:7px 0;text-underline-offset:5px;text-decoration-color:var(--brote);overflow-wrap:anywhere}.dir span{color:#cfe0ec}
+form{background:#fff;color:var(--tinta);border-radius:6px;padding:clamp(22px,3vw,44px);display:grid;gap:18px;align-content:start}
+label{display:grid;gap:7px;font-weight:600;font-size:15.5px}input,select,textarea{font:400 17px/1.4 "Red Hat Text",sans-serif;color:var(--tinta);width:100%;min-height:52px;padding:12px 14px;border:1px solid #8fa5b5;border-radius:4px;background:#fff}textarea{min-height:130px;resize:vertical}
+form .btn{background:var(--esmeralda);color:#fff}form .btn:hover{background:var(--azul)}form small{font-size:14.5px;color:var(--gris)}
+footer{background:var(--noche);color:#c6d8e6;padding-block:44px;font-size:15.5px}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}footer .marca{color:#fff}footer nav{display:contents}
+@media(max-width:820px){#contacto .g{grid-template-columns:1fr}}
+</style>
+<section id="contacto"><canvas class="topo" aria-hidden="true"></canvas><div class="in g">
+<div><h2>Construyamos juntos nuevas oportunidades</h2><p>Si tienes una iniciativa, un proyecto o una propuesta de cooperación, queremos conversar contigo.</p>
+<div class="dir"><div><h3>Dirección general</h3><span>Proyectos, alianzas y cooperación</span><a href="https://wa.me/573237651696" target="_blank" rel="noopener">+57 323 765 1696</a><a href="mailto:direccion@cepade.org">direccion@cepade.org</a></div>
+<div><h3>Dirección técnica</h3><span>Obras, mantenimiento y propiedad horizontal</span><a href="https://wa.me/573237651695" target="_blank" rel="noopener">+57 323 765 1695</a><a href="mailto:direcciontecnica@cepade.org">direcciontecnica@cepade.org</a></div></div></div>
+<form id="form"><h3>Cuéntanos tu proyecto</h3>
+<label>Nombre<input id="nombre" autocomplete="name"></label>
+<label>Organización, unidad residencial o municipio<input id="org" autocomplete="organization"></label>
+<label>Tema<select id="tema"><option>Hábitat e infraestructura</option><option>Mantenimiento de propiedad horizontal</option><option>Desarrollo sostenible</option><option>Experiencias territoriales</option><option>Innovación territorial</option><option>Alianzas y cooperación</option></select></label>
+<label>Qué necesitas<textarea id="msg"></textarea></label>
+<a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/573237651696">Continuar en WhatsApp</a>
+<small>Se abre WhatsApp con el mensaje escrito. Tú decides cuándo enviarlo.</small></form>
+</div></section>
+</main>
+<footer><div class="in"><a class="marca" href="#inicio"><img src="img/simbolo.png" alt="">CEPADE</a><span>Corporación Estratégica de Proyectos al Desarrollo<br>Medellín, Colombia</span><span>Personas, territorios y ambiente</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* Menú */
+const cab=$('cab'),menu=$('menu');
+const abrir=v=>{cab.classList.toggle('ab',v);menu.setAttribute('aria-expanded',v);menu.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú')};
+menu.onclick=()=>abrir(!cab.classList.contains('ab'));
+$('nav').onclick=e=>{if(e.target.closest('a'))abrir(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')abrir(false)});
+const alto=()=>cab.classList.toggle('on',scrollY>40);addEventListener('scroll',alto,{passive:true});alto();
+
+/* Casa interactiva: x, y en % de la imagen */
+const L=[
+['Energías renovables',63,10,'energias','Impulsamos el acceso a energías limpias, la eficiencia energética y las tecnologías renovables, para dar autonomía energética a las comunidades y reducir el impacto ambiental.'],
+['Hábitat vivo',56.5,32,'habitatvivo','Soluciones habitacionales con sistemas constructivos innovadores, materiales responsables y tecnologías limpias que mejoran la vida de las familias y su relación con el entorno.'],
+['Agua y saneamiento',11.3,50,'agua','Acceso al agua potable, saneamiento básico, aprovechamiento de aguas lluvias y tratamiento de aguas residuales, para la salud de las comunidades y la conservación del agua.'],
+['Seguridad alimentaria',49,89,'seguridad','Huertas familiares y comunitarias, prácticas agroecológicas y formación que fortalecen la autonomía alimentaria, la nutrición y el uso sostenible de los recursos locales.'],
+['Educación ambiental',30.5,73,'educacion','Procesos pedagógicos y participativos en el marco de la Política Nacional de Educación Ambiental, para fortalecer la cultura ambiental y la participación ciudadana.'],
+['Desarrollo comunitario',54,69,'comunitario','Participación ciudadana, organización social y liderazgo comunitario, para construir de forma colectiva soluciones de bienestar e inclusión.'],
+['Gestión ambiental',91,24,'gestion','Conservación de la biodiversidad, restauración ecológica y manejo responsable de los recursos naturales, para proteger los ecosistemas del territorio.'],
+['Economía circular',94.7,66,'economia','Reutilización de materiales, transformación de residuos e iniciativas productivas sostenibles que generan oportunidades económicas, sociales y ambientales.'],
+['Acción climática',75.8,67,'clima','Mitigación y adaptación al cambio climático: separación en la fuente, uso eficiente del agua y la energía, vivienda sostenible y buenas prácticas ambientales.']];
+const zoom=$('zoom'),tabs=$('tabs');let act=0;
+zoom.insertAdjacentHTML('beforeend',L.map((l,i)=>`<button data-i="${i}" aria-label="${l[0]}" title="${l[0]}" aria-pressed="false" style="left:${l[1]}%;top:${l[2]}%"></button>`).join(''));
+tabs.innerHTML=L.map((l,i)=>`<button data-i="${i}" aria-pressed="false">${l[0]}</button>`).join('');
+const ver=(i,acercar)=>{act=(i+L.length)%L.length;const l=L[act],s=acercar?1.7:1,t=p=>Math.min(0,Math.max(100-s*100,50-p*s));
+zoom.style.transform=`translate(${t(l[1])}%,${t(l[2])}%) scale(${s})`;
+for(const b of zoom.querySelectorAll('button'))b.style.scale=1/s;
+for(const b of document.querySelectorAll('#zoom button,#tabs button'))b.setAttribute('aria-pressed',+b.dataset.i===act);
+$('ft').textContent=l[0];$('fp').textContent=l[4];$('ff').src=`img/${l[3]}.webp`;
+const b=tabs.children[act];if(acercar)tabs.scrollTo({left:b.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})};
+const toca=e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.i,true)};
+zoom.onclick=toca;tabs.onclick=toca;$('ant').onclick=()=>ver(act-1,true);$('sig').onclick=()=>ver(act+1,true);$('todo').onclick=()=>ver(act,false);
+ver(0,false);
+
+/* Unidad residencial: x, y en % del dibujo */
+const UZ=[["Cubiertas y terrazas", 24, 13.5, "Impermeabilización, canales, bajantes y humedades.", "Impermeabilizamos, reparamos y limpiamos. También evaluamos el uso del agua lluvia y de la energía solar."], ["Fachadas", 22.5, 33, "Fisuras, desprendimientos, juntas y ventanería.", "Lavamos, sellamos, reparamos y pintamos, con trabajo seguro en alturas."], ["Redes eléctricas", 33.3, 60, "Tableros, tomas, iluminación y consumo de zonas comunes.", "Corregimos fallas y modernizamos la iluminación para gastar menos energía."], ["Agua y desagües", 46.2, 53, "Fugas, presión, tanques, bombas y desagües.", "Reparamos redes y equipos, y planeamos su mantenimiento preventivo."], ["Zonas comunes", 80, 72, "Salón social, portería, pasillos, juegos y accesos.", "Remodelamos con acabados durables y mejores condiciones de accesibilidad."], ["Parqueaderos y sótanos", 62, 87.5, "Filtraciones, pisos, señalización e iluminación.", "Tratamos humedades, recuperamos pisos y demarcamos circulaciones."], ["Zonas verdes y residuos", 9.5, 74, "Árboles, jardines y manejo de residuos.", "Cuidamos el paisaje y trabajamos con los residentes en separación en la fuente y huertas."]];
+const pl=$('pl'),uz=$('uz');pl.insertAdjacentHTML('beforeend',UZ.map((z,i)=>`<button data-i="${i}" aria-label="${z[0]}" title="${z[0]}" style="left:${z[1]}%;top:${z[2]}%"></button>`).join(''));uz.innerHTML=UZ.map((z,i)=>`<button data-i="${i}">${z[0]}</button>`).join('');
+const zona=(i,foco)=>{pl.classList.toggle('act',foco);for(const g of pl.querySelectorAll('g[data-z]'))g.classList.toggle('v',+g.dataset.z===i);for(const b of document.querySelectorAll('#pl button,#uz button'))b.setAttribute('aria-pressed',+b.dataset.i===i);$('ut').textContent=UZ[i][0];$('ur').textContent=UZ[i][3];$('uh').textContent=UZ[i][4]};
+for(const c of [pl,uz])c.addEventListener('click',e=>{const b=e.target.closest('button');if(b)zona(+b.dataset.i,true);else if(c===pl)pl.classList.remove('act')});zona(0,false);
+
+/* Equipo según el tipo de proyecto (índices de perfiles) */
+const TE=[['Unidad residencial',[0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,22,23]],['Obra o remodelación',[0,2,3,4,5,6,7,8,9,10,12,25]],['Barrio o municipio',[0,1,2,3,4,5,8,9,15,16,17,18,19,23,24,25,26]],['Comunidad rural',[0,1,2,15,16,17,18,19,20,21,22,23,24]],['Experiencia territorial',[0,1,2,15,16,17,18,21]]];
+const te=$('te'),pf=[...document.querySelectorAll('#gr li')];te.innerHTML=TE.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join('');
+const eqp=i=>{pf.forEach((l,k)=>l.classList.toggle('v',TE[i][1].includes(k)));[...te.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};te.onclick=e=>{const b=e.target.closest('button');if(b)eqp(+b.dataset.i)};eqp(0);
+
+/* Oficios */
+const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const F=[
+['Pisos y enchapes','pisos','<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>','Instalación, renovación y mantenimiento de pisos, cerámicas, porcelanatos y enchapes, con acabados durables.'],
+['Instalaciones eléctricas','electricas','<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>','Redes eléctricas internas, iluminación, interruptores y tomacorrientes, con criterios de seguridad y eficiencia.'],
+['Pintura y acabados','pintura','<path d="M4 4h13v5H4zM17 6h3v6h-9v3M9.500 15h3v6h-3z"/>','Pintura interior y exterior, estucos, preparación de superficies y acabados arquitectónicos.'],
+['Cocinas y carpintería','cocinas','<path d="M3 10h18v11H3zM12 10v11M8 14v3M16 14v3M3 6h18"/>','Diseño, instalación y remodelación de cocinas integrales, muebles, puertas y elementos de carpintería.'],
+['Instalaciones hidrosanitarias','hidrosanitarias','<path d="M3 8h9a5 5 0 015 5v1M3 12h9M14 14h6M17 18c1.500 1.700 1.500 3 0 3s-1.500-1.300 0-3zM8 8V4M5 4h6"/>','Redes internas de agua, desagües y aparatos sanitarios, con reparación de fugas y plomería en viviendas y zonas comunes.'],
+['Impermeabilización','impermeabilizacion','<path d="M12 3c4 5 5 6.500 5 9a5 5 0 01-10 0c0-2.500 1-4 5-9zM3 21h18"/>','Sistemas para cubiertas, terrazas, muros y zonas húmedas que previenen filtraciones y controlan humedades.']];
+const foto=$('foto'),ofi=$('ofi');
+foto.innerHTML=F.map((f,i)=>`<img ${i?'':'class="v" '}src="img/${f[1]}.webp" loading="lazy" alt="${f[0]}">`).join('');
+ofi.innerHTML=F.map((f,i)=>`<details name="oficio"${i?"":" open"}><summary>${I(f[2])}${f[0]}</summary><p>${f[3]}</p></details>`).join('');
+const ds=[...ofi.children];for(const d of ds)d.addEventListener('toggle',()=>{const n=ds.findIndex(x=>x.open);if(n>=0)[...foto.children].forEach((m,k)=>m.classList.toggle('v',k===n))});
+
+/* Formulario: arma el mensaje de WhatsApp */
+const arma=()=>{const v=i=>$(i).value.trim(),p=['Hola, CEPADE.'+(v('nombre')?` Soy ${v('nombre')}${v('org')?`, de ${v('org')}`:''}.`:v('org')?` Escribo de ${v('org')}.`:''),`Tema: ${v('tema')}.`];if(v('msg'))p.push(v('msg'));$('enviar').href='https://wa.me/573237651696?text='+encodeURIComponent(p.join('\n'))};
+$('form').addEventListener('input',arma);$('form').addEventListener('submit',e=>{e.preventDefault();$('enviar').focus()});
+for(const a of document.querySelectorAll('[data-tema]'))a.addEventListener('click',()=>{$('tema').value=a.dataset.tema;arma()});
+arma();
+
+/* Curvas de nivel */
+const alt=(x,y)=>Math.sin(x*1.7+y*.6)+Math.cos(y*2.1-x*.8)+.55*Math.sin(x*3.1+1.3)*Math.cos(y*2.7+.4)+.3*Math.sin(x*5+y*4);
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mapa=c=>{const g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio||1),q=9;if(!w)return;
+c.width=w*r;c.height=h*r;g.scale(r,r);const nx=Math.ceil(w/q)+1,ny=Math.ceil(h/q)+1,Z=[];
+for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)Z.push(alt(i*q/330,j*q/330));
+const niveles=[];for(let v=-2.4;v<2.5;v+=.2)niveles.push(v);
+const linea=(v,k)=>{g.beginPath();for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=Z[j*nx+i],b=Z[j*nx+i+1],d=Z[(j+1)*nx+i+1],e=Z[(j+1)*nx+i],x=i*q,y=j*q,p=[];
+if(a>v!==b>v)p.push([x+q*(v-a)/(b-a),y]);if(b>v!==d>v)p.push([x+q,y+q*(v-b)/(d-b)]);if(e>v!==d>v)p.push([x+q*(v-e)/(d-e),y+q]);if(a>v!==e>v)p.push([x,y+q*(v-a)/(e-a)]);
+for(let n=0;n+1<p.length;n+=2){g.moveTo(...p[n]);g.lineTo(...p[n+1])}}
+const gr=g.createLinearGradient(0,0,w,0),o=k%5?.2:.42;gr.addColorStop(0,`rgb(95 227 174/${o})`);gr.addColorStop(.42,`rgb(95 227 174/${o*.7})`);gr.addColorStop(.7,'rgb(95 227 174/0)');g.strokeStyle=gr;g.lineWidth=k%5?1:1.5;g.stroke()};
+let k=0;const paso=()=>{if(k<niveles.length){linea(niveles[k],k);k++;c._t=setTimeout(paso,55)}};
+clearTimeout(c._t);if(quieto||c._ya)niveles.forEach(linea);else paso();c._ya=1};
+const ro=new ResizeObserver(es=>{for(const e of es)mapa(e.target)});
+for(const c of document.querySelectorAll('.topo'))ro.observe(c);
+}
+</script>
+<script src="territorio.js"></script>
+
+</body>
+</html>
